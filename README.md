@@ -6,6 +6,9 @@ A Spring Boot backend that moves money correctly under concurrency: no lost upda
 
 ## Tech stack
 Java 21, Spring Boot 4.1.x, PostgreSQL 17, Flyway, JUnit 5, Testcontainers, Docker Compose
+![Flyway](https://img.shields.io/badge/Flyway-migrations-CC0200?style=flat-square)
+![JUnit 5](https://img.shields.io/badge/JUnit-5-25A162?style=flat-square)
+![Testcontainers](https://img.shields.io/badge/Testcontainers-integration%20tests-3DDC84?style=flat-square)
 
 ## Done so far
 - [x] Project setup (`pom.xml`)
