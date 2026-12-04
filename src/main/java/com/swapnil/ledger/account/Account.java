@@ -1,10 +1,11 @@
 package com.swapnil.ledger.account;
 
-import jakarta.annotation.Nullable;
 import jakarta.persistence.*;
 
 import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.time.OffsetDateTime;
+import java.time.ZoneOffset;
 
 @Entity
 @Table(name = "accounts")
@@ -31,15 +32,27 @@ public class Account {
     @Column(nullable = false)
     private Long version = 0L;
 
-    @Column(name = "created_at", insertable = false, updatable = false)
+    @Column(name = "created_at", nullable = false, updatable = false)
     private OffsetDateTime createdAt;
 
-    public Account(){
-        this.code = code;
+    protected Account() {}
+
+
+    private Account(AccountType type , String code) {
         this.type = type;
-        this.status = status;
-        if (balance != null) {
-            this.balance = balance.setScale(4);
+        this.code = code;
+        this.status = AccountStatus.ACTIVE;
+        this.balance = BigDecimal.ZERO.setScale(4 , RoundingMode.UNNECESSARY);
+
+
+    }
+    public static Account createCustomer() {
+        return new Account(AccountType.CUSTOMER, null);
+    }
+    @PrePersist
+    void onCreate(){
+        if(this.createdAt == null){
+            this.createdAt = OffsetDateTime.now(ZoneOffset.UTC);
         }
     }
 
@@ -47,32 +60,8 @@ public class Account {
         return id;
     }
 
-    public void setId(Long id) {
-        this.id = id;
-    }
-
     public String getCode() {
         return code;
-    }
-
-    public void setCode(String code) {
-        this.code = code;
-    }
-
-    public AccountType getType() {
-        return type;
-    }
-
-    public void setType(AccountType type) {
-        this.type = type;
-    }
-
-    public AccountStatus getStatus() {
-        return status;
-    }
-
-    public void setStatus(AccountStatus status) {
-        this.status = status;
     }
 
     public BigDecimal getBalance() {
@@ -80,22 +69,28 @@ public class Account {
     }
 
     public void setBalance(BigDecimal balance) {
-        this.balance = balance;
+        this.balance = (balance == null) ? null : balance.setScale(4, RoundingMode.UNNECESSARY);
     }
+
+    public AccountStatus getStatus() {
+        return status;
+    }
+
+
+    public AccountType getType() {
+        return type;
+    }
+
 
     public Long getVersion() {
         return version;
     }
 
-    public void setVersion(Long version) {
-        this.version = version;
+    public void setStatus(AccountStatus status) {
+        this.status = status;
     }
 
     public OffsetDateTime getCreatedAt() {
         return createdAt;
-    }
-
-    public void setCreatedAt(OffsetDateTime createdAt) {
-        this.createdAt = createdAt;
     }
 }

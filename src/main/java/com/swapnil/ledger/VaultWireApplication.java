@@ -4,10 +4,10 @@ import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 @SpringBootApplication
-public class FinancialLedgerApiApplication {
+public class VaultWireApplication {
 
     public static void main(String[] args) {
-        SpringApplication.run(FinancialLedgerApiApplication.class, args);
+        SpringApplication.run(VaultWireApplication.class, args);
     }
 
 }
